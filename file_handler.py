@@ -1,14 +1,11 @@
 def read_file(path):
-    # 故意不使用 with，檔案不會自動關閉
-    f = open(path, "r", encoding="utf-8")
-    content = f.read()
-    return content
+    with open(path, "r", encoding="utf-8") as f:
+        return f.read()
 
 
 def write_file(path, content):
-    # 故意不使用 with
-    f = open(path, "w", encoding="utf-8")
-    f.write(content)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(content)
 
 
 if __name__ == "__main__":
