@@ -11,10 +11,14 @@ def multiply(a, b):
 
 
 def divide(a, b):
-    # 故意不處理除以零
+    if b == 0:
+        raise ValueError("除數不可為 0")
     return a / b
 
 
 if __name__ == "__main__":
     print(add(3, 4))
-    print(divide(10, 0))
+    try:
+        print(divide(10, 0))
+    except ValueError as e:
+        print(f"錯誤：{e}")
